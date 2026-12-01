@@ -139,7 +139,7 @@ jobs:
           echo "url=$(gcloud run services describe "$SVC" --region "$REGION" --format='value(status.url)')" >> "$GITHUB_OUTPUT"
       - name: Smoke test
         run: |
-          curl -fsS "${{ steps.deploy.outputs.url }}/healthz"
+          curl -fsS "${{ steps.deploy.outputs.url }}/health"
           echo "### Prod: ${{ steps.deploy.outputs.url }}  (approved by a reviewer, smoke test passed)" >> "$GITHUB_STEP_SUMMARY"
 
   release:
