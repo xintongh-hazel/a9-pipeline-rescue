@@ -10,7 +10,6 @@ Four users, two access-control ideas from tonight's governance half:
 Every page shows which container served it, so you can watch replicas take turns.
 """
 import datetime
-import json
 import os
 import socket
 from functools import wraps
