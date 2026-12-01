@@ -1,0 +1,23 @@
+name: Pipeline bug
+description: One failure in the delivery pipeline
+labels: ["type:bug"]
+body:
+  - type: input
+    id: stage
+    attributes: { label: "Failing stage and step", placeholder: "Deploy dev → Deploy the image to Cloud Run" }
+    validations: { required: true }
+  - type: textarea
+    id: symptom
+    attributes: { label: "Symptom", description: "Paste the 1–5 log lines that show the failure (Actions run → failing step)." , render: text }
+    validations: { required: true }
+  - type: textarea
+    id: cause
+    attributes: { label: "Root cause", description: "Why it failed, in one or two sentences. Name the file and line." }
+    validations: { required: true }
+  - type: textarea
+    id: fix
+    attributes: { label: "Fix and how you verified it", description: "What you changed, and the green run that proves it." }
+    validations: { required: true }
+  - type: dropdown
+    id: area
+    attributes: { label: Area, options: ["app", "docker", "pipeline", "governance"] }

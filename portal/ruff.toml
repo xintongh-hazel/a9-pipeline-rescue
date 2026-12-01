@@ -1,0 +1,5 @@
+# Lint rules for the Week 9 portal. CI runs:  ruff check lab9_portal
+line-length = 160
+[lint]
+select = ["E", "F", "W"]      # pycodestyle errors/warnings + pyflakes (unused imports, undefined names)
+ignore = ["E501"]             # long HTML strings are fine in this toy app
