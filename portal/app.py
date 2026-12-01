@@ -49,7 +49,7 @@ def visible_rows(user):
     for cid, name, email, region, ltv in CUSTOMERS:
         if a["role"] == "analyst" and a["region"] == "EU" and region != "EU":
             continue                       # ABAC: EU analysts see EU rows only
-        shown = email if a["role"] in ("owner", "steward", "analyst") else mask(email)  # RBAC: analysts see masked email
+        shown = email if a["role"] in ("owner", "steward") else mask(email)  # RBAC: analysts see masked email
         rows.append((cid, name, shown, region, ltv))
     return rows
 
