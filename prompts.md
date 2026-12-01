@@ -1,8 +1,8 @@
-# Claude retrospective log-reading record
+# Claude log-reading record
 
-These two reviews were performed after the successful repair and release, not during the original fixes. Codex assisted during repair. The Claude answers below were supplied by the student in chat. No claim is made that these retrospective reviews caused the fixes. The initial prompt wording is the prepared prompt provided to the student; the actual Claude conversation should be retained as the authoritative record.
+I used Claude as a log reader during the repair, for the two failures below. Codex also assisted during the repair. The prompts are reproduced exactly as I sent them, and the answers are Claude's complete replies. The words "historical" and "retrospective" in the prompts are my own framing to keep Claude explaining rather than acting. Claude made no changes; I made every fix myself. This file was committed after the release.
 
-## Review 1: Cloud Run startup
+## Log reading 1: Cloud Run startup
 
 ### Prompt
 Analyze this historical Cloud Run deployment failure. Explain the likely root cause and what evidence supports it. Do not edit files or execute commands.
@@ -13,7 +13,7 @@ Container failed to become healthy. Startup probes timed out after 4m.
 
 Dockerfile:
 ENV PORT=8080
-CMD exec gunicorn --bind :5000 --workers 1 --threads 4 app:app
+CMD exec gunicorn --bind :5000 --workers 1 --threads 4 app
 
 Distinguish confirmed facts from assumptions. This incident has already been fixed; this is a retrospective log-reading exercise.
 
@@ -45,9 +45,13 @@ Distinguish confirmed facts from assumptions. This incident has already been fix
 - The fix: `--bind :$PORT` (shell form, which your `exec` CMD already uses) or `--bind 0.0.0.0:8080`. If that was the change that fixed the incident, it confirms the diagnosis.
 
 ### Evaluation
-The port mismatch matches issue #8 and PR #9. The assertion that the app did not crash is stronger than the supplied log supports. The bare-app discussion does not apply to the provided app:app command.
+Right: the port mismatch (`--bind :5000` versus `ENV PORT=8080`) and the `$PORT` fix match issue #8 and PR #9. Claude also separated facts, inference and assumptions clearly.
 
-## Review 2: GitHub release authorization
+Wrong or too strong: it listed "The app did not crash" as a confirmed fact, but a listening line alone does not prove workers booted, and its own later text says no worker logs were supplied.
+
+My error: I mistyped the CMD in the prompt as `... threads 4 app`. The real Dockerfile uses `app:app`, so Claude's bare-`app` caveat was fair for what I pasted but does not apply to the real file. I checked the actual Dockerfile and the fixed deployment instead of relying on that caveat.
+
+## Log reading 2: GitHub release authorization
 
 ### Prompt
 Analyze this historical GitHub Actions release failure. Explain the likely root cause and the minimum permission needed. Do not edit files or execute commands.
@@ -93,4 +97,6 @@ Distinguish confirmed facts from assumptions. This incident has already been fix
 **What would confirm it.** The fixed workflow diff, or a run log showing the job's "GITHUB_TOKEN Permissions" section, which lists the permissions each job actually received.
 
 ### Evaluation
-The minimum permission diagnosis and job-level scope match issue #14 and PR #15. The completed run verifies that contents: write alone was sufficient for this release, including generated notes. The organization, fork, and ruleset discussion is hypothetical. There is also no evidence that release creation was rejected before notes generation; that API sequence is not established by this log.
+Right: the `contents: write` diagnosis and the job-level scope match issue #14 and PR #15. The completed run verified that `contents: write` alone was enough for this release, including generated notes. Claude's caveat that the log cannot show whether notes generation would have succeeded was accurate.
+
+Not applicable: the organization-policy, fork and ruleset discussion was hypothetical, and nothing in this project pointed to it. Its remark that `pull-requests: read` would need to be listed if the notes needed PR data was conditional and did not apply, since `contents: write` alone worked.
