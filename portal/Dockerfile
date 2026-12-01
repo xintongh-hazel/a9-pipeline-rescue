@@ -11,4 +11,4 @@ USER portal
 ENV PORT=8080
 EXPOSE 8080
 # Cloud Run, GKE and Swarm all start the container with this command
-CMD exec gunicorn --bind :5000 --workers 1 --threads 4 app:app
+CMD exec gunicorn --bind :$PORT --workers 1 --threads 4 app:app
